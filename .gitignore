@@ -1,0 +1,21 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+.next/
+.turbo/
+coverage/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+venv/
+.venv/
+Pods/
+output/
+*.log
+.DS_Store
+
+# EPUB téléchargés et base : données, pas du code
+data/
