@@ -66,10 +66,12 @@ install -m 644 "$ICI/media.nginx" /etc/nginx/sites-available/media
 ln -sf /etc/nginx/sites-available/media /etc/nginx/sites-enabled/media
 nginx -t
 systemctl reload nginx
+# Le rechargement est asynchrone : sans pause, le premier contrôle peut tomber sur les anciens processus de nginx.
+sleep 2
 
 etape "Contrôle de l'extérieur"
 grep -q "server_name $DOMAINE;" <(nginx -T 2>/dev/null) || { echo "nginx ne charge pas le vhost $DOMAINE."; exit 1; }
-code() { curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$@"; }
+code() { curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$@" || true; }
 R1=$(code "https://$DOMAINE/")
 R2=$(code "https://$DOMAINE/api/etat")
 R3=$(code "https://$DOMAINE/oauth2/sign_in")

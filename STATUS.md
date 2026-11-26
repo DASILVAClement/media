@@ -4,22 +4,16 @@
 
 ## Le projet en 2 phrases
 Une PWA pour lire sur l'iPhone des ebooks libres de droits (point de départ : la sélection gratuite de la Fnac, prise à
-la source), puis peut-être des films. Sur le serveur, derrière la connexion GitHub comme Daily ; pas encore en ligne.
+la source), puis peut-être des films. Sur le serveur, derrière la connexion GitHub comme Daily ; en ligne depuis le 2026-11-26 (`media.clementdasilva.fr`).
 
 ## État actuel
 - ✅ Fait : cadrage (`docs/CADRAGE.md`), logo provisoire (`docs/CHARTE.md`), plan de la v1
-  (`docs/PLANS/2026-11-26-v1-ebooks.md`), **étape 1 codée** : API vide (`/api/etat`, `/api/reglages`), app avec les
-  barres du haut et du bas (Lire, Bibliothèque, Chercher, Films grisé) et des écrans vides, fichiers de déploiement.
-  Tests verts, build OK, écrans vérifiés en capture à la taille d'un iPhone.
-- 🔄 En cours : mise en ligne de l'étape 1, bloquée par deux prérequis de Clément (ci-dessous). Dépôt poussé le 2026-11-26.
-- ⏭️ Prochaine étape : dès que le DNS et l'application OAuth existent, `sudo bash deploy/installer.sh`, puis vérifier
-  sur l'iPhone. En parallèle, l'étape 2 (sources et recherche) peut commencer.
-
-## À faire par Clément
-1. Zone DNS OVH de `clementdasilva.fr` : enregistrement **A** `media` → `141.94.52.208`.
-2. GitHub (DASILVAClement) → Settings → Developer settings → OAuth Apps → New : nom « Media », page
-   `https://media.clementdasilva.fr`, retour `https://media.clementdasilva.fr/oauth2/callback`. L'identifiant et le
-   secret vont dans `/etc/oauth2-proxy/media.env` (voir l'en-tête de `deploy/installer.sh`).
+  (`docs/PLANS/2026-11-26-v1-ebooks.md`), **étape 1 en ligne le 2026-11-26** sur `https://media.clementdasilva.fr` :
+  API vide (`/api/etat`, `/api/reglages`), app avec les barres du haut et du bas (Lire, Bibliothèque, Chercher, Films
+  grisé) et des écrans vides, derrière la connexion GitHub. Contrôles de l'extérieur verts (302, 401, 200, 200).
+- 🔄 En cours : rien.
+- ⏭️ Prochaine étape : que Clément ajoute l'app à l'écran d'accueil de l'iPhone (Chrome, connexion DASILVAClement,
+  Partager → Sur l'écran d'accueil) ; puis l'étape 2 du plan, chercher et ajouter un livre dans les trois sources.
 
 ## Décisions récentes et pourquoi
 - 2026-11-26 : livres pris aux sources libres (Gutenberg, Wikisource…), la Fnac seulement comme vitrine — pas d'API ni
@@ -38,5 +32,7 @@ la source), puis peut-être des films. Sur le serveur, derrière la connexion Gi
 - Disque du serveur limité (48 Go, 18 libres le 2026-11-26) : pas de films ici.
 - `gutenberg.org` répondait 503 et Gutendex bloque le serveur (Cloudflare) le 2026-11-26 : passer par le miroir
   `gutenberg.pglaf.org`. La page Fnac répond 403 au serveur.
+- Après `systemctl reload nginx`, attendre un peu avant de tester : le rechargement est asynchrone (l'installateur
+  s'arrêtait sans message sur son premier contrôle, corrigé le 2026-11-26).
 - Pour tuer un essai local de l'API, viser son PID : `pkill -f "venv/bin/python main.py"` attraperait aussi Daily et
   Patrimoine, qui tournent sous la même commande.
