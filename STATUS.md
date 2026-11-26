@@ -1,4 +1,4 @@
-# STATUS — biblio
+# STATUS — media
 
 > Dernière mise à jour : 2026-11-26 · serveur
 
@@ -11,7 +11,7 @@ la source). Sur le serveur, derrière la connexion GitHub comme Daily ; rien de 
 - 🔄 En cours : rien.
 - ⏭️ Prochaine étape : écrire le plan de la v1 dans `docs/PLANS/` (modèle de données, sources et leur API, choix de
   la liseuse, écrans, port de l'API et d'oauth2-proxy libres sur le serveur), puis l'app OAuth GitHub et le DNS
-  `biblio`.
+  `media`.
 
 ## Décisions récentes et pourquoi
 - 2026-11-26 : livres pris aux sources libres (Gutenberg, Wikisource…), la Fnac seulement comme vitrine — pas d'API ni
@@ -19,7 +19,7 @@ la source). Sur le serveur, derrière la connexion GitHub comme Daily ; rien de 
 - 2026-11-26 : construction hybride — ebooks faits maison, films plus tard par Jellyfin sur le Mac mini.
 
 ## Accès & environnement
-- Dossier : `~/dev/perso/dasilvaclement/biblio` sur le serveur.
+- Dossier : `~/dev/perso/dasilvaclement/media` sur le serveur.
 - Aucun secret pour l'instant ; l'OAuth GitHub ira dans un `.env` hors git, comme Daily.
 
 ## Pièges connus

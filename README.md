@@ -1,6 +1,6 @@
-# Biblio
+# Media
 
-Bibliothèque d'ebooks pour un seul utilisateur (Clément) : chercher des livres libres de droits, les ranger, les lire
+Médiathèque perso pour un seul utilisateur (Clément) : chercher des livres libres de droits, les ranger, les lire
 sur l'iPhone. Les films viendront peut-être ensuite. Même famille que le QG, Patrimoine et Daily.
 
 > **Dépôt privé.** Les EPUB téléchargés et la base (positions de lecture) ne sont jamais versionnés.
@@ -18,5 +18,5 @@ Pas encore de code : rien à lancer. Les commandes arriveront avec la v1.
 - `docs/` : `CADRAGE.md` (le pourquoi), `CHARTE.md` (logo, couleurs ; essais dans `charte/`).
 
 ## Déploiement
-Prévu sur le serveur comme Daily : `biblio.clementdasilva.fr` → nginx → oauth2-proxy (GitHub, DASILVAClement seul) →
-API locale. Rien de déployé pour l'instant. Infra : `~/dev/hq/infra/projets/biblio.md`.
+Prévu sur le serveur comme Daily : `media.clementdasilva.fr` → nginx → oauth2-proxy (GitHub, DASILVAClement seul) →
+API locale. Rien de déployé pour l'instant. Infra : `~/dev/hq/infra/projets/media.md`.
