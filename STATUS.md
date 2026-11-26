@@ -12,8 +12,10 @@ la source), puis peut-être des films. Sur le serveur, derrière la connexion Gi
   API vide (`/api/etat`, `/api/reglages`), app avec les barres du haut et du bas (Lire, Bibliothèque, Chercher, Films
   grisé) et des écrans vides, derrière la connexion GitHub. Contrôles de l'extérieur verts (302, 401, 200, 200).
 - 🔄 En cours : rien.
-- ⏭️ Prochaine étape : que Clément ajoute l'app à l'écran d'accueil de l'iPhone (Chrome, connexion DASILVAClement,
-  Partager → Sur l'écran d'accueil) ; puis l'étape 2 du plan, chercher et ajouter un livre dans les trois sources.
+- ✅ Vu par Clément le 2026-11-26 (« c'est parfait ») ; Media est dans la rangée d'applis de l'Accueil du QG.
+- ⏭️ Prochaine étape : **refaire entièrement la charte graphique** (couleurs, typographie, ambiance, écrans clés en
+  maquettes, logo définitif) dans `docs/CHARTE.md` et `docs/charte/`, avant l'étape 2 du plan (chercher et ajouter
+  un livre). Aujourd'hui l'app reprend telles quelles les briques de Daily et Patrimoine.
 
 ## Décisions récentes et pourquoi
 - 2026-11-26 : livres pris aux sources libres (Gutenberg, Wikisource…), la Fnac seulement comme vitrine — pas d'API ni
@@ -21,6 +23,8 @@ la source), puis peut-être des films. Sur le serveur, derrière la connexion Gi
 - 2026-11-26 : construction hybride — ebooks faits maison, films plus tard par Jellyfin sur le Mac mini.
 - 2026-11-26 : nom **Media** (préféré à Biblio, Médiathèque, Plot), logo provisoire « triangle lecture dans un anneau
   rouge » en attendant un dessin qui réunisse livre et film.
+- 2026-11-26 : la charte graphique est à refaire en entier — Clément trouve que l'app « copie juste le suivi » ;
+  garder la base commune (connexion, barre du bas, fenêtres au centre) mais donner à Media sa propre identité.
 - 2026-11-26 : ports **8030** (API) et **4183** (oauth2-proxy), libres ce jour-là.
 
 ## Accès & environnement
