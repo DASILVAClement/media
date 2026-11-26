@@ -11,7 +11,7 @@ la source), puis peut-être des films. Sur le serveur, derrière la connexion Gi
   (`docs/PLANS/2026-11-26-v1-ebooks.md`), **étape 1 codée** : API vide (`/api/etat`, `/api/reglages`), app avec les
   barres du haut et du bas (Lire, Bibliothèque, Chercher, Films grisé) et des écrans vides, fichiers de déploiement.
   Tests verts, build OK, écrans vérifiés en capture à la taille d'un iPhone.
-- 🔄 En cours : mise en ligne de l'étape 1, bloquée par deux prérequis de Clément (ci-dessous).
+- 🔄 En cours : mise en ligne de l'étape 1, bloquée par deux prérequis de Clément (ci-dessous). Dépôt poussé le 2026-11-26.
 - ⏭️ Prochaine étape : dès que le DNS et l'application OAuth existent, `sudo bash deploy/installer.sh`, puis vérifier
   sur l'iPhone. En parallèle, l'étape 2 (sources et recherche) peut commencer.
 
