@@ -1,0 +1,78 @@
+# Media sur Internet : media.clementdasilva.fr, derrière oauth2-proxy limité au compte DASILVAClement.
+# Copié en /etc/nginx/sites-available/media par deploy/installer.sh. L'API sert aussi l'app compilée (app/dist).
+
+server {
+    listen 80;
+    server_name media.clementdasilva.fr;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    # L'adresse publique seulement : sur 443, l'adresse du tailnet appartient à `tailscale serve`.
+    listen 141.94.52.208:443 ssl;
+    server_name media.clementdasilva.fr;
+
+    ssl_certificate /etc/letsencrypt/live/media.clementdasilva.fr/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/media.clementdasilva.fr/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Robots-Tag "noindex, nofollow" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+
+    access_log /var/log/nginx/media.access.log;
+    error_log  /var/log/nginx/media.error.log;
+
+    location = /robots.txt {
+        return 200 "User-agent: *\nDisallow: /\n";
+    }
+
+    # Sans connexion, comme suivi et daily : iOS télécharge l'icône et le manifeste sans la session du navigateur, et
+    # le service worker (sans cache) doit pouvoir se mettre à jour. Tout le reste est derrière la connexion GitHub.
+    location ~ ^/(apple-touch-icon\.png|icon-(192|512)\.png|favicon\.svg|manifest\.webmanifest|sw\.js)$ {
+        proxy_pass http://127.0.0.1:8030;
+        add_header Cache-Control "no-cache" always;
+    }
+
+    location /oauth2/ {
+        proxy_pass http://127.0.0.1:4183;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location = /oauth2/auth {
+        internal;
+        proxy_pass http://127.0.0.1:4183;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Content-Length "";
+        proxy_pass_request_body off;
+    }
+
+    # Sans session, l'API répond 401 (un fetch ne suit pas la page de GitHub) : l'app part sur la page de connexion.
+    location /api/ {
+        auth_request /oauth2/auth;
+        proxy_pass http://127.0.0.1:8030;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        # ws-export peut mettre plusieurs dizaines de secondes à fabriquer l'EPUB d'un long livre de Wikisource.
+        proxy_read_timeout 300s;
+    }
+
+    location / {
+        auth_request /oauth2/auth;
+        error_page 401 = @connexion;
+        proxy_pass http://127.0.0.1:8030;
+        proxy_set_header Host $host;
+    }
+
+    location @connexion {
+        return 302 /oauth2/sign_in?rd=$scheme://$host$request_uri;
+    }
+}

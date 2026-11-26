@@ -1,0 +1,10 @@
+# copytruncate : systemd garde le fichier ouvert ; la copie garde le mode 640 et le groupe clement.
+/var/log/oauth2-proxy/media.log {
+    weekly
+    rotate 4
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+}

@@ -1,0 +1,27 @@
+# Copié en /etc/systemd/system/oauth2-proxy-media.service par deploy/installer.sh.
+[Unit]
+Description=oauth2-proxy : connexion GitHub devant Media (media.clementdasilva.fr)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=oauth2-proxy
+Group=oauth2-proxy
+EnvironmentFile=/etc/oauth2-proxy/media.env
+ExecStart=/usr/local/bin/oauth2-proxy --config=/etc/oauth2-proxy/media.cfg
+Restart=on-failure
+RestartSec=5
+# Lisible par le reporter du QG (groupe clement) : il y repère les connexions refusées.
+StandardOutput=append:/var/log/oauth2-proxy/media.log
+StandardError=append:/var/log/oauth2-proxy/media.log
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadWritePaths=/var/log/oauth2-proxy
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,91 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+/* Les neutres du QG, de Patrimoine et de Daily ; le rouge du logo comme seule couleur d'action. Clair par défaut,
+   comme Daily ; le sombre se choisit dans les réglages. */
+:root {
+  --bg: #141412;
+  --surface: #1c1b19;
+  --surface-2: #23221f;
+  --fg: #eeece7;
+  --muted: #a9a49a;
+  --faint: #8a857b;
+  --line: #2c2a26;
+  --accent: #ee6a5f;
+  --on-accent: #1c1b18;
+  --accent-weak: rgba(238, 106, 95, 0.14);
+  --brand: #16213a;
+  --track: rgba(238, 236, 231, 0.12);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f2ec;
+  --surface: #ffffff;
+  --surface-2: #e9e6de;
+  --fg: #1c1b18;
+  --muted: #5e5a52;
+  --faint: #6b665d;
+  --line: #e2ded4;
+  --accent: #b8392d;
+  --on-accent: #ffffff;
+  --accent-weak: rgba(184, 57, 45, 0.1);
+  --track: rgba(28, 27, 24, 0.1);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-weak: var(--accent-weak);
+  --color-brand: var(--brand);
+  --color-track: var(--track);
+  --font-sans: "Inter Variable", Inter, system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* La barre du bas disparaît quand le clavier est ouvert (App.tsx pose la classe), comme dans Patrimoine et Daily. */
+body.keyboard-open .mobile-nav {
+  display: none;
+}
+
+/* iOS zoome sur les champs en dessous de 16 px. */
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.eyebrow {
+  font-size: 13px;
+  color: var(--muted);
+}
+.titre {
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}

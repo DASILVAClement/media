@@ -1,0 +1,17 @@
+# Copié en /etc/systemd/system/media.service par deploy/installer.sh.
+[Unit]
+Description=Media : API et app (FastAPI, 127.0.0.1:8030)
+After=network.target
+
+[Service]
+Type=simple
+User=clement
+Group=clement
+MemoryMax=600M
+WorkingDirectory=/home/clement/dev/perso/dasilvaclement/media
+ExecStart=/home/clement/dev/perso/dasilvaclement/media/venv/bin/python main.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
