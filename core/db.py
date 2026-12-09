@@ -7,6 +7,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 CHEMIN_DB = Path(os.environ.get("MEDIA_DB", RACINE / "data" / "media.db"))
+COUVERTURES = CHEMIN_DB.parent / "couvertures"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS livres (
@@ -63,6 +64,7 @@ def connexion(chemin: Path | None = None):
 def initialiser(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA)
     _ebook_facultatif(conn)
+    _colonnes_registre(conn)
 
 
 def _ebook_facultatif(conn: sqlite3.Connection) -> None:
@@ -78,14 +80,37 @@ def _ebook_facultatif(conn: sqlite3.Connection) -> None:
     )
 
 
+def _colonnes_registre(conn: sqlite3.Connection) -> None:
+    # 2026-12-09 : l'édition trouvée dans les registres (core/registre.py).
+    colonnes = {c["name"] for c in conn.execute("PRAGMA table_info(livres)")}
+    for nom in ("isbn", "editeur", "annee"):
+        if nom not in colonnes:
+            conn.execute(f"ALTER TABLE livres ADD COLUMN {nom} TEXT")
+
+
 def lister_livres(conn: sqlite3.Connection, statut: str | None = None) -> list[dict]:
-    requete = "SELECT id, titre, auteur, statut, progression, fichier IS NOT NULL AS ebook, ajoute_le FROM livres"
+    requete = (
+        "SELECT id, titre, auteur, statut, progression, fichier IS NOT NULL AS ebook,"
+        " couverture IS NOT NULL AS a_couverture, isbn, editeur, annee, ajoute_le FROM livres"
+    )
     args: tuple = ()
     if statut:
         requete += " WHERE statut = ?"
         args = (statut,)
     lignes = conn.execute(requete + " ORDER BY ajoute_le DESC, id DESC", args)
-    return [dict(l, ebook=bool(l["ebook"])) for l in lignes]
+    return [dict(l, ebook=bool(l["ebook"]), a_couverture=bool(l["a_couverture"])) for l in lignes]
+
+
+def lire_livre(conn: sqlite3.Connection, livre_id: int) -> dict | None:
+    ligne = conn.execute("SELECT * FROM livres WHERE id = ?", (livre_id,)).fetchone()
+    return dict(ligne) if ligne else None
+
+
+def enregistrer_registre(conn: sqlite3.Connection, livre_id: int, infos: dict) -> None:
+    champs = {k: v for k, v in infos.items() if k in ("isbn", "editeur", "annee", "couverture")}
+    if champs:
+        affectations = ", ".join(f"{k} = ?" for k in champs)
+        conn.execute(f"UPDATE livres SET {affectations} WHERE id = ?", (*champs.values(), livre_id))
 
 
 def ajouter_fiche(conn: sqlite3.Connection, titre: str, auteur: str) -> int | None:

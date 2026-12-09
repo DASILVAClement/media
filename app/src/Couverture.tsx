@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 // Couverture dessinée de la collection (docs/CHARTE.md) : un aplat, une forme géométrique d'une autre couleur, le titre
 // en Archivo étroit. Couleur et forme sont tirées de l'identifiant, pour qu'un livre garde toujours la même.
 
@@ -7,7 +9,26 @@ const SOMBRES = new Set(['#2347ff', '#111111', '#0f9d8a'])
 // Espace insécable avant ! ? : ; pour que la ponctuation ne tombe pas seule à la ligne.
 export const typo = (texte: string) => texte.replace(/ ([!?:;»])/g, '\u00a0$1')
 
-export function Couverture({ id, titre, auteur }: { id: number; titre: string; auteur: string }) {
+type Props = { id: number; titre: string; auteur: string; image?: boolean }
+
+/** La vraie couverture si un registre en a une (core/registre.py), sinon celle de la collection. */
+export function Couverture({ image, ...livre }: Props) {
+  const [echec, setEchec] = useState(false)
+  if (image && !echec) {
+    return (
+      <img
+        src={`/api/livres/${livre.id}/couverture`}
+        alt=""
+        loading="lazy"
+        onError={() => setEchec(true)}
+        className="aspect-[2/3] w-full rounded-[2px] bg-surface-2 object-cover shadow-[0_1px_1px_rgba(0,0,0,.2),0_4px_10px_-4px_rgba(0,0,0,.35)]"
+      />
+    )
+  }
+  return <CouvertureDessinee {...livre} />
+}
+
+function CouvertureDessinee({ id, titre, auteur }: Omit<Props, 'image'>) {
   const fond = PALETTE[id % PALETTE.length]
   const forme = PALETTE[(id + 2) % PALETTE.length]
   const encre = SOMBRES.has(fond) ? '#ffffff' : '#111111'

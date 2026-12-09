@@ -7,6 +7,10 @@ export type Livre = {
   statut: Statut
   progression: number
   ebook: boolean
+  a_couverture: boolean
+  isbn: string | null
+  editeur: string | null
+  annee: string | null
   ajoute_le: string
 }
 

@@ -21,11 +21,19 @@ la source), puis peut-être des films. Sur le serveur, derrière la connexion Po
   couvertures dessinées de la charte, un formulaire « Ajouter un titre à lire » et un mode « Modifier » pour retirer.
   8 livres ajoutés pour Clément (Phil Knight, Rework, Lean Startup, De zéro à un, Cialdini, Le complexe de la pieuvre,
   Hooked, Austin Kleon). Sauvegarde de la base d'avant la migration : `/tmp/media-avant-fiches.db`.
+- ✅ **Registres de livres branchés le 2026-12-09** (`core/registre.py`) : à l'ajout, la BnF donne l'édition française
+  (ISBN, éditeur, année), puis la couverture vient d'Open Library ou de Google Books par ISBN ; sinon la couverture
+  dessinée. 5 des 8 livres ont leur vraie couverture ; Rework, De zéro à un et Le complexe de la pieuvre n'en ont
+  dans aucun de ces registres. `POST /api/livres/{id}/registre` relance la recherche.
 - ⏭️ Prochaine étape : **étape 2 du plan** (`docs/PLANS/2026-11-26-v1-ebooks.md`) : chercher et ajouter un livre,
   avec les couvertures dessinées de la charte. À vérifier par Clément sur l'iPhone : la nouvelle icône (supprimer et
   rajouter l'app à l'écran d'accueil si iOS garde l'ancienne).
 
 ## Décisions récentes et pourquoi
+- 2026-12-09 : **registres = BnF + Open Library + adresse d'image de Google Books**, sans clé. L'API Google Books
+  répond 403 au serveur (IP bloquée) et son quota sans clé est épuisé partout : pour combler les couvertures
+  manquantes, il faudrait une clé Google (gratuite, créée par Clément) appelée depuis l'iPhone, ou une photo de la
+  couverture envoyée à la main. La liste « À lire » vaut pour les livres papier comme pour les ebooks.
 - 2026-12-09 : **les livres payants entrent dans Media comme fiches sans ebook**, dans « À lire » (demande de Clément :
   sa liste de livres à lire repérés sur la Fnac). `source`, `source_id` et `fichier` deviennent facultatifs (table
   refaite au démarrage, `core/db.py`). La recherche de l'étape 2 ne les trouvera pas : elle ne couvre que les sources

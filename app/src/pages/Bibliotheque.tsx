@@ -76,9 +76,9 @@ export function Bibliotheque() {
         <ul className="grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 lg:grid-cols-6">
           {visibles.map((l) => (
             <li key={l.id} className="relative">
-              <Couverture id={l.id} titre={l.titre} auteur={l.auteur} />
+              <Couverture id={l.id} titre={l.titre} auteur={l.auteur} image={l.a_couverture} />
               <p className="mt-1.5 line-clamp-2 text-[13px] leading-tight font-medium">{typo(l.titre)}</p>
-              {!l.ebook && <p className="text-xs text-faint">Pas d'ebook</p>}
+              {l.auteur && <p className="line-clamp-1 text-xs text-faint">{l.auteur}</p>}
               {retrait && (
                 <button
                   type="button"

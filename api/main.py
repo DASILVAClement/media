@@ -7,9 +7,13 @@ from fastapi.responses import FileResponse
 
 from pydantic import BaseModel, Field
 
+from core import registre
 from core.db import (
+    COUVERTURES,
     ajouter_fiche,
     connexion,
+    enregistrer_registre,
+    lire_livre,
     ecrire_reglages,
     initialiser,
     lire_reglages,
@@ -73,14 +77,45 @@ def ajouter_livre(fiche: NouvelleFiche):
         livre_id = ajouter_fiche(conn, titre, auteur)
     if livre_id is None:
         raise HTTPException(409, "Déjà dans la bibliothèque")
+    completer_depuis_registres(livre_id, titre, auteur)
     return {"id": livre_id}
+
+
+def completer_depuis_registres(livre_id: int, titre: str, auteur: str) -> dict:
+    # Hors connexion à la base : les registres peuvent mettre quelques secondes à répondre.
+    infos = registre.completer(titre, auteur, COUVERTURES, f"{livre_id}.jpg")
+    with connexion() as conn:
+        enregistrer_registre(conn, livre_id, infos)
+    return infos
+
+
+@app.post("/api/livres/{livre_id}/registre")
+def rechercher_dans_registres(livre_id: int):
+    with connexion() as conn:
+        livre = lire_livre(conn, livre_id)
+    if not livre:
+        raise HTTPException(404, "Livre inconnu")
+    return completer_depuis_registres(livre_id, livre["titre"], livre["auteur"])
+
+
+@app.get("/api/livres/{livre_id}/couverture")
+def couverture(livre_id: int):
+    with connexion() as conn:
+        livre = lire_livre(conn, livre_id)
+    fichier = COUVERTURES / livre["couverture"] if livre and livre["couverture"] else None
+    if not fichier or not fichier.is_file():
+        raise HTTPException(404, "Pas de couverture")
+    return FileResponse(fichier, headers={"Cache-Control": "max-age=86400"})
 
 
 @app.delete("/api/livres/{livre_id}", status_code=204)
 def supprimer_livre(livre_id: int):
     with connexion() as conn:
-        if not retirer_livre(conn, livre_id):
+        livre = lire_livre(conn, livre_id)
+        if not livre or not retirer_livre(conn, livre_id):
             raise HTTPException(404, "Livre inconnu")
+    if livre["couverture"]:
+        (COUVERTURES / livre["couverture"]).unlink(missing_ok=True)
 
 
 # L'app compilée est servie par la même API : un seul service à déployer. Chaque écran a sa propre adresse
