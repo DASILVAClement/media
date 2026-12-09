@@ -18,6 +18,9 @@ la source), puis peut-être des films. Sur le serveur, derrière la connexion Po
   un livre). Aujourd'hui l'app reprend telles quelles les briques de Daily et Patrimoine.
 
 ## Décisions récentes et pourquoi
+- 2026-12-09 : **pour les films, plus tard**, regarder d'abord **dapple** (envoie un fichier vidéo sur la télé :
+  Chromecast, DLNA, Apple TV, sans réencodage), **mrename** (renomme les séries en S01E01) et **castor** ; fiches dans
+  `hq/outils/auto-heberge.md`. Rien à faire avant l'étape films.
 - 2026-12-09 : **connexion par Pocket ID, plus par GitHub** (choix de Clément : un seul login pour toutes les apps et pour les proches). Client « Media » réservé au groupe `media`, créé par `qg/server/acces-public/pocket-id.sh` ; 90 jours de session. Les anciens fichiers sont en `/etc/oauth2-proxy/media.*.avant-pocket-id`.
 - 2026-11-26 : livres pris aux sources libres (Gutenberg, Wikisource…), la Fnac seulement comme vitrine — pas d'API ni
   d'accès sans compte chez eux. Détail dans `docs/CADRAGE.md`.
