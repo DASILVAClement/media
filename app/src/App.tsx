@@ -72,7 +72,7 @@ export default function App() {
                 vers={vers}
                 className={`flex h-10 items-center gap-3 rounded-[10px] px-2.5 text-sm font-medium ${on ? 'bg-accent-weak text-fg' : 'text-muted'} ${bientot && !on ? 'opacity-50' : ''}`}
               >
-                <Icone className={`size-5 flex-none ${on ? 'text-accent' : ''}`} strokeWidth={1.7} />
+                <Icone className={`size-5 flex-none ${on ? 'text-accent-ink' : ''}`} strokeWidth={1.7} />
                 {label}
                 {bientot && <span className="ml-auto text-xs text-faint">bientôt</span>}
               </LienInterne>
@@ -95,7 +95,7 @@ export default function App() {
           </LienInterne>
           <LienInterne
             vers="/reglages"
-            className={`flex size-11 items-center justify-center rounded-xl ${route.ecran === 'reglages' ? 'bg-accent-weak text-accent' : 'text-muted'}`}
+            className={`flex size-11 items-center justify-center rounded-xl ${route.ecran === 'reglages' ? 'bg-accent-weak text-accent-ink' : 'text-muted'}`}
           >
             <SlidersHorizontal className="size-5" strokeWidth={1.7} />
             <span className="sr-only">Réglages</span>
@@ -121,7 +121,7 @@ export default function App() {
               <LienInterne
                 key={vers}
                 vers={vers}
-                className={`flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] transition ${on ? 'font-semibold text-accent' : 'font-medium text-muted'} ${bientot && !on ? 'opacity-45' : ''}`}
+                className={`flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] transition ${on ? 'font-semibold text-accent-ink' : 'font-medium text-muted'} ${bientot && !on ? 'opacity-45' : ''}`}
               >
                 <span className={`flex h-7 w-12 items-center justify-center rounded-full ${on ? 'bg-accent-weak' : ''}`}>
                   <Icone className="size-5" strokeWidth={1.7} />

@@ -6,12 +6,13 @@ export function Logo({ taille = 40 }: { taille?: number }) {
       width={taille}
       height={taille}
       aria-hidden="true"
-      style={{ borderRadius: taille * 0.27, flex: 'none', display: 'block' }}
+      style={{ borderRadius: taille * 0.22, flex: 'none', display: 'block' }}
     >
-      <rect width="100" height="100" fill="#16213a" />
-      <circle cx="50" cy="50" r="29" fill="none" stroke="#ffffff" strokeOpacity=".3" strokeWidth="7" />
-      <circle cx="50" cy="50" r="29" fill="none" stroke="#e8574b" strokeWidth="7" strokeLinecap="round" strokeDasharray="118 182.2" transform="rotate(-90 50 50)" />
-      <path d="M44 37.5L64 50L44 62.5Z" fill="#ffffff" stroke="#ffffff" strokeWidth="6" strokeLinejoin="round" />
+      <rect width="100" height="100" fill="#ff4f12" />
+      <rect x="24" y="30" width="14" height="46" fill="#111111" />
+      <rect x="41" y="20" width="14" height="56" fill="#111111" />
+      <rect x="62" y="34" width="14" height="42" fill="#ffffff" transform="rotate(-9.6 62 76)" />
+      <rect x="18" y="76" width="64" height="5" fill="#111111" />
     </svg>
   )
 }

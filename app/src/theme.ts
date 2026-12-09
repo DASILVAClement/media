@@ -16,7 +16,7 @@ export function themeChoisi(): Theme {
 function appliquer(theme: Theme) {
   const clair = theme === 'clair' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: light)').matches)
   document.documentElement.dataset.theme = clair ? 'light' : 'dark'
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', clair ? '#f4f2ec' : '#141412')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', clair ? '#ffffff' : '#111111')
 }
 
 export function choisirTheme(theme: Theme) {

@@ -13,7 +13,7 @@ export function Accueil() {
         titre="Ta pile est vide"
         texte="Cherche un classique gratuit et ajoute-le : il apparaîtra ici, prêt à reprendre à la bonne page."
       >
-        <LienInterne vers="/chercher" className="mt-1 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent">
+        <LienInterne vers="/chercher" className="mt-1 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent">
           Chercher un livre
         </LienInterne>
       </Vide>

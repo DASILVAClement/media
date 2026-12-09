@@ -12,9 +12,9 @@ export function Reglages() {
   return (
     <div className="flex flex-col gap-5">
       <h1 className="titre">Réglages</h1>
-      <section className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-4">
+      <section className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-4">
         <p className="text-[15px] font-semibold">Apparence de l'app</p>
-        <div className="flex gap-1 rounded-full bg-surface-2 p-1">
+        <div className="flex gap-1 rounded-lg bg-surface-2 p-1">
           {THEMES.map(({ cle, label }) => (
             <button
               key={cle}
@@ -24,7 +24,7 @@ export function Reglages() {
                 choisirTheme(cle)
                 setTheme(cle)
               }}
-              className={`h-9 flex-1 rounded-full text-sm font-medium transition ${theme === cle ? 'bg-surface text-fg shadow-sm' : 'text-muted'}`}
+              className={`h-9 flex-1 rounded-md text-sm font-medium transition ${theme === cle ? 'bg-surface text-fg shadow-sm' : 'text-muted'}`}
             >
               {label}
             </button>

@@ -1,37 +1,40 @@
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/archivo/wdth.css";
 @import "tailwindcss";
 
-/* Les neutres du QG, de Patrimoine et de Daily ; le rouge du logo comme seule couleur d'action. Clair par défaut,
-   comme Daily ; le sombre se choisit dans les réglages. */
+/* Charte « Collection » (docs/CHARTE.md) : blanc, noir, orange. Clair par défaut ; le sombre se choisit dans les
+   réglages. L'orange n'est pas assez contrasté sur blanc pour du petit texte : il sert en aplat (texte noir dessus),
+   et --accent-ink en est la version foncée pour les libellés et les icônes. */
 :root {
-  --bg: #141412;
-  --surface: #1c1b19;
-  --surface-2: #23221f;
-  --fg: #eeece7;
-  --muted: #a9a49a;
-  --faint: #8a857b;
-  --line: #2c2a26;
-  --accent: #ee6a5f;
-  --on-accent: #1c1b18;
-  --accent-weak: rgba(238, 106, 95, 0.14);
-  --brand: #16213a;
-  --track: rgba(238, 236, 231, 0.12);
-  color-scheme: dark;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f2f2f2;
+  --fg: #111111;
+  --muted: #5c5c5c;
+  --faint: #737373;
+  --line: #e8e8e8;
+  --accent: #ff4f12;
+  --accent-ink: #d63c00;
+  --on-accent: #111111;
+  --accent-weak: rgba(255, 79, 18, 0.12);
+  --brand: #ff4f12;
+  --track: #ededed;
+  color-scheme: light;
 }
 
-:root[data-theme="light"] {
-  --bg: #f4f2ec;
-  --surface: #ffffff;
-  --surface-2: #e9e6de;
-  --fg: #1c1b18;
-  --muted: #5e5a52;
-  --faint: #6b665d;
-  --line: #e2ded4;
-  --accent: #b8392d;
-  --on-accent: #ffffff;
-  --accent-weak: rgba(184, 57, 45, 0.1);
-  --track: rgba(28, 27, 24, 0.1);
-  color-scheme: light;
+:root[data-theme="dark"] {
+  --bg: #111111;
+  --surface: #1a1a1a;
+  --surface-2: #242424;
+  --fg: #f5f5f5;
+  --muted: #a3a3a3;
+  --faint: #8a8a8a;
+  --line: #2a2a2a;
+  --accent: #ff5a1f;
+  --accent-ink: #ff7340;
+  --on-accent: #111111;
+  --accent-weak: rgba(255, 90, 31, 0.16);
+  --track: #2a2a2a;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -43,11 +46,12 @@
   --color-faint: var(--faint);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
   --color-accent-weak: var(--accent-weak);
   --color-brand: var(--brand);
   --color-track: var(--track);
-  --font-sans: "Inter Variable", Inter, system-ui, -apple-system, sans-serif;
+  --font-sans: "Archivo Variable", Archivo, system-ui, -apple-system, sans-serif;
 }
 
 html,
@@ -83,9 +87,12 @@ button {
   font-size: 13px;
   color: var(--muted);
 }
+
+/* Les titres de la collection : Archivo étroit et très gras. */
 .titre {
-  font-size: 28px;
-  line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.01em;
 }

@@ -13,7 +13,7 @@ export function Bibliotheque() {
   return (
     <div className="flex flex-col gap-5">
       <h1 className="titre">Bibliothèque</h1>
-      <div className="flex gap-1 rounded-full bg-surface-2 p-1" role="tablist">
+      <div className="flex gap-1 rounded-lg bg-surface-2 p-1" role="tablist">
         {RAYONS.map(({ cle, label }) => (
           <button
             key={cle}
@@ -21,7 +21,7 @@ export function Bibliotheque() {
             role="tab"
             aria-selected={rayon === cle}
             onClick={() => setRayon(cle)}
-            className={`h-9 flex-1 rounded-full text-sm font-medium transition ${rayon === cle ? 'bg-surface text-fg shadow-sm' : 'text-muted'}`}
+            className={`h-9 flex-1 rounded-md text-sm font-medium transition ${rayon === cle ? 'bg-surface text-fg shadow-sm' : 'text-muted'}`}
           >
             {label}
           </button>

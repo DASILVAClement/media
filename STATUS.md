@@ -1,23 +1,30 @@
 # STATUS — media
 
-> Dernière mise à jour : 2026-12-09 · serveur (depuis le PC boulot)
+> Dernière mise à jour : 2026-12-09 (après-midi) · serveur (depuis le PC boulot)
 
 ## Le projet en 2 phrases
 Une PWA pour lire sur l'iPhone des ebooks libres de droits (point de départ : la sélection gratuite de la Fnac, prise à
 la source), puis peut-être des films. Sur le serveur, derrière la connexion Pocket ID comme Daily ; en ligne depuis le 2026-11-26 (`media.clementdasilva.fr`).
 
 ## État actuel
-- ✅ Fait : cadrage (`docs/CADRAGE.md`), logo provisoire (`docs/CHARTE.md`), plan de la v1
+- ✅ Fait : cadrage (`docs/CADRAGE.md`), plan de la v1
   (`docs/PLANS/2026-11-26-v1-ebooks.md`), **étape 1 en ligne le 2026-11-26** sur `https://media.clementdasilva.fr` :
   API vide (`/api/etat`, `/api/reglages`), app avec les barres du haut et du bas (Lire, Bibliothèque, Chercher, Films
-  grisé) et des écrans vides, derrière la connexion GitHub. Contrôles de l'extérieur verts (302, 401, 200, 200).
+  grisé) et des écrans vides, derrière la connexion (GitHub à l'origine, Pocket ID depuis le 2026-12-09). Contrôles de l'extérieur verts (302, 401, 200, 200).
 - 🔄 En cours : rien.
 - ✅ Vu par Clément le 2026-11-26 (« c'est parfait ») ; Media est dans la rangée d'applis de l'Accueil du QG.
-- ⏭️ Prochaine étape : **refaire entièrement la charte graphique** (couleurs, typographie, ambiance, écrans clés en
-  maquettes, logo définitif) dans `docs/CHARTE.md` et `docs/charte/`, avant l'étape 2 du plan (chercher et ajouter
-  un livre). Aujourd'hui l'app reprend telles quelles les briques de Daily et Patrimoine.
+- ✅ **Charte « Collection » le 2026-12-09** (`docs/CHARTE.md`) : blanc, noir, orange `#ff4f12`, Archivo (titres
+  étroits 800), logo définitif (trois dos de livres sur une étagère), appliqués à l'app et en ligne. Icône de l'Accueil
+  du QG rafraîchie.
+- ⏭️ Prochaine étape : **étape 2 du plan** (`docs/PLANS/2026-11-26-v1-ebooks.md`) : chercher et ajouter un livre,
+  avec les couvertures dessinées de la charte. À vérifier par Clément sur l'iPhone : la nouvelle icône (supprimer et
+  rajouter l'app à l'écran d'accueil si iOS garde l'ancienne).
 
 ## Décisions récentes et pourquoi
+- 2026-12-09 : **charte « Collection »** choisie par Clément parmi Velours (lie-de-vin, salle de cinéma), Collection
+  et Encre (bleu nuit, suite du logo d'alors) : la plus éloignée de Daily et Patrimoine, lisible en plein jour, et ses
+  couvertures dessinées remplacent celles des sources, souvent absentes. L'orange sert en aplat avec du texte noir ;
+  le texte orange passe par `accent-ink` (contraste). Comparaison gardée dans `docs/charte/directions.html`.
 - 2026-12-09 : **pour les films, plus tard**, regarder d'abord **dapple** (envoie un fichier vidéo sur la télé :
   Chromecast, DLNA, Apple TV, sans réencodage), **mrename** (renomme les séries en S01E01) et **castor** ; fiches dans
   `hq/outils/auto-heberge.md`. Rien à faire avant l'étape films.
@@ -26,7 +33,7 @@ la source), puis peut-être des films. Sur le serveur, derrière la connexion Po
   d'accès sans compte chez eux. Détail dans `docs/CADRAGE.md`.
 - 2026-11-26 : construction hybride — ebooks faits maison, films plus tard par Jellyfin sur le Mac mini.
 - 2026-11-26 : nom **Media** (préféré à Biblio, Médiathèque, Plot), logo provisoire « triangle lecture dans un anneau
-  rouge » en attendant un dessin qui réunisse livre et film.
+  rouge » (remplacé le 2026-12-09).
 - 2026-11-26 : la charte graphique est à refaire en entier — Clément trouve que l'app « copie juste le suivi » ;
   garder la base commune (connexion, barre du bas, fenêtres au centre) mais donner à Media sa propre identité.
 - 2026-11-26 : ports **8030** (API) et **4183** (oauth2-proxy), libres ce jour-là.
