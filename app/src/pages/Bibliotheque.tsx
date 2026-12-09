@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Library, Plus, X } from 'lucide-react'
 import { api, type Livre, type Statut } from '../api'
 import { Couverture, typo } from '../Couverture'
-import { Vide } from '../ui'
+import { LienInterne, Vide } from '../ui'
 
 const RAYONS: { cle: Statut; label: string }[] = [
   { cle: 'en_cours', label: 'En cours' },
@@ -76,9 +76,11 @@ export function Bibliotheque() {
         <ul className="grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 lg:grid-cols-6">
           {visibles.map((l) => (
             <li key={l.id} className="relative">
-              <Couverture id={l.id} titre={l.titre} auteur={l.auteur} image={l.a_couverture} />
-              <p className="mt-1.5 line-clamp-2 text-[13px] leading-tight font-medium">{typo(l.titre)}</p>
-              {l.auteur && <p className="line-clamp-1 text-xs text-faint">{l.auteur}</p>}
+              <LienInterne vers={`/livre/${l.id}`} className="block">
+                <Couverture id={l.id} titre={l.titre} auteur={l.auteur} image={l.a_couverture} />
+                <p className="mt-1.5 line-clamp-2 text-[13px] leading-tight font-medium">{typo(l.titre)}</p>
+                {l.auteur && <p className="line-clamp-1 text-xs text-faint">{l.auteur}</p>}
+              </LienInterne>
               {retrait && (
                 <button
                   type="button"

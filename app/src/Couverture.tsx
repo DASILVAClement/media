@@ -9,15 +9,15 @@ const SOMBRES = new Set(['#2347ff', '#111111', '#0f9d8a'])
 // Espace insécable avant ! ? : ; pour que la ponctuation ne tombe pas seule à la ligne.
 export const typo = (texte: string) => texte.replace(/ ([!?:;»])/g, '\u00a0$1')
 
-type Props = { id: number; titre: string; auteur: string; image?: boolean }
+type Props = { id: number; titre: string; auteur: string; image?: boolean; src?: string }
 
 /** La vraie couverture si un registre en a une (core/registre.py), sinon celle de la collection. */
-export function Couverture({ image, ...livre }: Props) {
+export function Couverture({ image, src, ...livre }: Props) {
   const [echec, setEchec] = useState(false)
-  if (image && !echec) {
+  if ((image || src) && !echec) {
     return (
       <img
-        src={`/api/livres/${livre.id}/couverture`}
+        src={src ?? `/api/livres/${livre.id}/couverture`}
         alt=""
         loading="lazy"
         onError={() => setEchec(true)}
@@ -28,7 +28,14 @@ export function Couverture({ image, ...livre }: Props) {
   return <CouvertureDessinee {...livre} />
 }
 
-function CouvertureDessinee({ id, titre, auteur }: Omit<Props, 'image'>) {
+/** Un nombre stable tiré d'un texte : donne sa couverture dessinée à un résultat de recherche, qui n'a pas d'id. */
+export function empreinte(texte: string) {
+  let n = 0
+  for (const c of texte) n = (n * 31 + c.charCodeAt(0)) >>> 0
+  return n
+}
+
+function CouvertureDessinee({ id, titre, auteur }: Omit<Props, 'image' | 'src'>) {
   const fond = PALETTE[id % PALETTE.length]
   const forme = PALETTE[(id + 2) % PALETTE.length]
   const encre = SOMBRES.has(fond) ? '#ffffff' : '#111111'

@@ -1,6 +1,6 @@
 # STATUS — media
 
-> Dernière mise à jour : 2026-12-09 (après-midi) · serveur (depuis le PC boulot)
+> Dernière mise à jour : 2026-12-09 (soir) · serveur (depuis le PC boulot)
 
 ## Le projet en 2 phrases
 Une PWA pour lire sur l'iPhone des ebooks libres de droits (point de départ : la sélection gratuite de la Fnac, prise à
@@ -25,11 +25,24 @@ la source), puis peut-être des films. Sur le serveur, derrière la connexion Po
   (ISBN, éditeur, année), puis la couverture vient d'Open Library ou de Google Books par ISBN ; sinon la couverture
   dessinée. 5 des 8 livres ont leur vraie couverture ; Rework, De zéro à un et Le complexe de la pieuvre n'en ont
   dans aucun de ces registres. `POST /api/livres/{id}/registre` relance la recherche.
-- ⏭️ Prochaine étape : **étape 2 du plan** (`docs/PLANS/2026-11-26-v1-ebooks.md`) : chercher et ajouter un livre,
-  avec les couvertures dessinées de la charte. À vérifier par Clément sur l'iPhone : la nouvelle icône (supprimer et
+- ✅ **Fiche d'un livre et Chercher le 2026-12-09** (étape 2 du plan) :
+  - `/livre/{id}` : couverture, titre et sous-titre, auteur, statut (À lire, En cours, Lu), résumé de l'éditeur,
+    éditeur, année, pages, collection, traducteur, sujets, lien vers la notice BnF, retrait. Sans ebook, la fiche
+    cherche les sources libres et propose « Ebook gratuit · source ». Les 8 livres ont été complétés (résumé pour 5).
+  - Chercher (`GET /api/recherche`, `core/recherche.py`) : la BnF pour tous les livres en français (éditions
+    regroupées par œuvre), plus Ebooks libres et gratuits, Wikisource et Gutenberg (`core/sources/`) pour marquer
+    « Ebook gratuit ». Un résultat s'ouvre en fiche par-dessus la liste : « Ajouter avec l'ebook » (télécharge l'EPUB
+    dans `data/livres/`) ou « Ajouter à À lire ». Couvertures des résultats en cache dans `data/cache/couvertures/`.
+  - Sauvegarde de la base d'avant : `/tmp/media-avant-fiche-detail.db`.
+- ⏭️ Prochaine étape : **étape 3 du plan, la liseuse** (foliate-js) : un bouton « Lire » sur la fiche d'un livre
+  qui a son ebook. À vérifier par Clément sur l'iPhone : la nouvelle icône (supprimer et
   rajouter l'app à l'écran d'accueil si iOS garde l'ancienne).
 
 ## Décisions récentes et pourquoi
+- 2026-12-09 : **Chercher interroge la BnF, pas seulement les sources libres** (accord de Clément) : on trouve
+  n'importe quel livre, payant ou gratuit, et la même fiche sert à la bibliothèque et aux résultats. Les notices BnF
+  passent en **UNIMARC** (le Dublin Core n'a pas le résumé). Le catalogue ne trie pas par pertinence : deux requêtes
+  (phrase dans le titre, tous les mots partout), filtre « tous les mots dans titre et auteurs », classement maison.
 - 2026-12-09 : **registres = BnF + Open Library + adresse d'image de Google Books**, sans clé. L'API Google Books
   répond 403 au serveur (IP bloquée) et son quota sans clé est épuisé partout. **Pas de clé Google** (décision de
   Clément) : son image par ISBN ne couvrait qu'1 livre français sur 8. Les trous gardent la couverture dessinée ;
@@ -66,5 +79,9 @@ la source), puis peut-être des films. Sur le serveur, derrière la connexion Po
   `gutenberg.pglaf.org`. La page Fnac répond 403 au serveur.
 - Après `systemctl reload nginx`, attendre un peu avant de tester : le rechargement est asynchrone (l'installateur
   s'arrêtait sans message sur son premier contrôle, corrigé le 2026-11-26).
+- Ebooks libres et gratuits plante (erreur PHP au milieu du XML) dès qu'un accent est dans la recherche : on leur
+  envoie le texte sans accents. Une source en panne est ignorée, jamais une erreur de la recherche.
+- Le catalogue Gutenberg (21 Mo) met ~5 min à venir du miroir : la première recherche lance son import en fond, puis
+  une fois par mois (`reglages.gutenberg_importe`).
 - Pour tuer un essai local de l'API, viser son PID : `pkill -f "venv/bin/python main.py"` attraperait aussi Daily et
   Patrimoine, qui tournent sous la même commande.

@@ -4,12 +4,15 @@ import { useEffect, useState, type MouseEvent } from 'react'
 export type Route =
   | { ecran: 'accueil' }
   | { ecran: 'bibliotheque' }
+  | { ecran: 'livre'; id: number }
   | { ecran: 'chercher' }
   | { ecran: 'films' }
   | { ecran: 'reglages' }
 
 export function lireRoute(chemin: string): Route {
   if (chemin.startsWith('/bibliotheque')) return { ecran: 'bibliotheque' }
+  const livre = chemin.match(/^\/livre\/(\d+)/)
+  if (livre) return { ecran: 'livre', id: Number(livre[1]) }
   if (chemin.startsWith('/chercher')) return { ecran: 'chercher' }
   if (chemin.startsWith('/films')) return { ecran: 'films' }
   if (chemin.startsWith('/reglages')) return { ecran: 'reglages' }

@@ -14,6 +14,47 @@ export type Livre = {
   ajoute_le: string
 }
 
+export type Contributeur = { nom: string; role: string }
+
+/** Ce que la BnF dit d'un livre : commun à la fiche d'un livre rangé et à un résultat de recherche. */
+export type Notice = {
+  titre: string
+  sous_titre: string | null
+  auteur: string
+  editeur: string | null
+  annee: string | null
+  pages: number | null
+  collection: string | null
+  resume: string | null
+  sujets: string[]
+  contributeurs: Contributeur[]
+}
+
+export type Fiche = Notice & {
+  id: number
+  statut: Statut
+  progression: number
+  isbn: string | null
+  ark: string | null
+  ajoute_le: string
+  fini_le: string | null
+  ebook: boolean
+  source: string | null
+  source_nom: string | null
+  taille: number
+  a_couverture: boolean
+}
+
+export type Libre = { source: string; source_id: string; nom: string }
+
+export type Resultat = Notice & {
+  cle: string
+  editions: number
+  isbns: string[]
+  libres: Libre[]
+  livre_id: number | null
+}
+
 export class ErreurApi extends Error {
   statut: number
   constructor(statut: number, message: string) {
@@ -42,6 +83,12 @@ async function requete<T>(methode: string, chemin: string, corps?: unknown): Pro
 
 export const api = {
   livres: () => requete<Livre[]>('GET', '/api/livres'),
-  ajouterFiche: (titre: string, auteur: string) => requete<{ id: number }>('POST', '/api/livres', { titre, auteur }),
+  livre: (id: number) => requete<Fiche>('GET', `/api/livres/${id}`),
+  ajouterFiche: (titre: string, auteur: string, libre?: Libre) =>
+    requete<{ id: number }>('POST', '/api/livres', { titre, auteur, source: libre?.source, source_id: libre?.source_id }),
+  statut: (id: number, statut: Statut) => requete<Fiche>('PATCH', `/api/livres/${id}`, { statut }),
+  libres: (id: number) => requete<Libre[]>('GET', `/api/livres/${id}/libres`),
+  ajouterEbook: (id: number, libre: Libre) => requete<Fiche>('POST', `/api/livres/${id}/ebook`, libre),
   retirer: (id: number) => requete<void>('DELETE', `/api/livres/${id}`),
+  rechercher: (q: string) => requete<{ resultats: Resultat[]; bnf: boolean }>('GET', `/api/recherche?q=${encodeURIComponent(q)}`),
 }

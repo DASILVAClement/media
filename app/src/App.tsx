@@ -6,6 +6,7 @@ import { Logo } from './Logo'
 import { Accueil } from './pages/Accueil'
 import { Bibliotheque } from './pages/Bibliotheque'
 import { Chercher } from './pages/Chercher'
+import { Livre } from './pages/Livre'
 import { Films } from './pages/Films'
 import { Reglages } from './pages/Reglages'
 
@@ -13,7 +14,7 @@ type Onglet = { vers: string; label: string; icone: typeof BookOpen; actif: (r: 
 
 const ONGLETS: Onglet[] = [
   { vers: '/', label: 'Lire', icone: BookOpen, actif: (r) => r.ecran === 'accueil' },
-  { vers: '/bibliotheque', label: 'Bibliothèque', icone: Library, actif: (r) => r.ecran === 'bibliotheque' },
+  { vers: '/bibliotheque', label: 'Bibliothèque', icone: Library, actif: (r) => r.ecran === 'bibliotheque' || r.ecran === 'livre' },
   { vers: '/chercher', label: 'Chercher', icone: Search, actif: (r) => r.ecran === 'chercher' },
   { vers: '/films', label: 'Films', icone: Clapperboard, actif: (r) => r.ecran === 'films', bientot: true },
 ]
@@ -41,6 +42,9 @@ export default function App() {
   switch (route.ecran) {
     case 'bibliotheque':
       ecran = <Bibliotheque />
+      break
+    case 'livre':
+      ecran = <Livre key={route.id} id={route.id} />
       break
     case 'chercher':
       ecran = <Chercher />

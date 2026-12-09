@@ -8,6 +8,12 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 CHEMIN_DB = Path(os.environ.get("MEDIA_DB", RACINE / "data" / "media.db"))
 COUVERTURES = CHEMIN_DB.parent / "couvertures"
+EBOOKS = CHEMIN_DB.parent / "livres"
+CACHE_COUVERTURES = CHEMIN_DB.parent / "cache" / "couvertures"
+# Infos de la BnF gardées avec le livre ; les listes sont rangées en JSON.
+REGISTRE = ("isbn", "editeur", "annee", "couverture", "ark", "sous_titre", "resume", "pages", "collection", "sujets",
+            "contributeurs")
+LISTES = ("sujets", "contributeurs")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS livres (
@@ -31,6 +37,12 @@ CREATE TABLE IF NOT EXISTS livres (
 CREATE TABLE IF NOT EXISTS reglages (
     cle TEXT PRIMARY KEY,
     valeur TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS catalogue_gutenberg (
+    id INTEGER PRIMARY KEY,
+    titre TEXT NOT NULL,
+    auteur TEXT NOT NULL,
+    cherche TEXT NOT NULL
 );
 """
 
@@ -81,11 +93,11 @@ def _ebook_facultatif(conn: sqlite3.Connection) -> None:
 
 
 def _colonnes_registre(conn: sqlite3.Connection) -> None:
-    # 2026-12-09 : l'édition trouvée dans les registres (core/registre.py).
+    # 2026-12-09 : l'édition trouvée dans les registres (core/registre.py), puis la fiche complète du livre.
     colonnes = {c["name"] for c in conn.execute("PRAGMA table_info(livres)")}
-    for nom in ("isbn", "editeur", "annee"):
+    for nom in REGISTRE:
         if nom not in colonnes:
-            conn.execute(f"ALTER TABLE livres ADD COLUMN {nom} TEXT")
+            conn.execute(f"ALTER TABLE livres ADD COLUMN {nom} {'INTEGER' if nom == 'pages' else 'TEXT'}")
 
 
 def lister_livres(conn: sqlite3.Connection, statut: str | None = None) -> list[dict]:
@@ -103,11 +115,23 @@ def lister_livres(conn: sqlite3.Connection, statut: str | None = None) -> list[d
 
 def lire_livre(conn: sqlite3.Connection, livre_id: int) -> dict | None:
     ligne = conn.execute("SELECT * FROM livres WHERE id = ?", (livre_id,)).fetchone()
-    return dict(ligne) if ligne else None
+    if not ligne:
+        return None
+    livre = dict(ligne)
+    for nom in LISTES:
+        livre[nom] = json.loads(livre[nom]) if livre[nom] else []
+    return livre
+
+
+def trouver_livre(conn: sqlite3.Connection, titre: str, auteur: str) -> dict | None:
+    ligne = conn.execute(
+        "SELECT id FROM livres WHERE lower(titre) = lower(?) AND lower(auteur) = lower(?)", (titre, auteur)
+    ).fetchone()
+    return lire_livre(conn, ligne["id"]) if ligne else None
 
 
 def enregistrer_registre(conn: sqlite3.Connection, livre_id: int, infos: dict) -> None:
-    champs = {k: v for k, v in infos.items() if k in ("isbn", "editeur", "annee", "couverture")}
+    champs = {k: (json.dumps(v, ensure_ascii=False) if k in LISTES else v) for k, v in infos.items() if k in REGISTRE}
     if champs:
         affectations = ", ".join(f"{k} = ?" for k in champs)
         conn.execute(f"UPDATE livres SET {affectations} WHERE id = ?", (*champs.values(), livre_id))
@@ -115,12 +139,26 @@ def enregistrer_registre(conn: sqlite3.Connection, livre_id: int, infos: dict) -
 
 def ajouter_fiche(conn: sqlite3.Connection, titre: str, auteur: str) -> int | None:
     """Un livre sans ebook, rangé dans « À lire ». None s'il y est déjà (même titre et même auteur)."""
-    deja = conn.execute(
-        "SELECT 1 FROM livres WHERE lower(titre) = lower(?) AND lower(auteur) = lower(?)", (titre, auteur)
-    ).fetchone()
-    if deja:
+    if trouver_livre(conn, titre, auteur):
         return None
     return conn.execute("INSERT INTO livres (titre, auteur) VALUES (?, ?)", (titre, auteur)).lastrowid
+
+
+def attacher_ebook(conn: sqlite3.Connection, livre_id: int, source: str, source_id: str, fichier: str, taille: int) -> None:
+    conn.execute("UPDATE livres SET source = ?, source_id = ?, fichier = ?, taille = ? WHERE id = ?",
+                 (source, source_id, fichier, taille, livre_id))
+
+
+def ebook_deja_la(conn: sqlite3.Connection, source: str, source_id: str) -> int | None:
+    ligne = conn.execute("SELECT id FROM livres WHERE source = ? AND source_id = ?", (source, source_id)).fetchone()
+    return ligne["id"] if ligne else None
+
+
+def changer_statut(conn: sqlite3.Connection, livre_id: int, statut: str) -> bool:
+    return conn.execute(
+        "UPDATE livres SET statut = ?, fini_le = CASE WHEN ? = 'lu' THEN coalesce(fini_le, datetime('now')) END"
+        " WHERE id = ?", (statut, statut, livre_id)
+    ).rowcount > 0
 
 
 def retirer_livre(conn: sqlite3.Connection, livre_id: int) -> bool:
