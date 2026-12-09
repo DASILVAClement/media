@@ -31,9 +31,9 @@ la source), puis peut-être des films. Sur le serveur, derrière la connexion Po
 
 ## Décisions récentes et pourquoi
 - 2026-12-09 : **registres = BnF + Open Library + adresse d'image de Google Books**, sans clé. L'API Google Books
-  répond 403 au serveur (IP bloquée) et son quota sans clé est épuisé partout : pour combler les couvertures
-  manquantes, il faudrait une clé Google (gratuite, créée par Clément) appelée depuis l'iPhone, ou une photo de la
-  couverture envoyée à la main. La liste « À lire » vaut pour les livres papier comme pour les ebooks.
+  répond 403 au serveur (IP bloquée) et son quota sans clé est épuisé partout. **Pas de clé Google** (décision de
+  Clément) : son image par ISBN ne couvrait qu'1 livre français sur 8. Les trous gardent la couverture dessinée ;
+  plus tard, au besoin, une photo de la couverture depuis la fiche du livre. La liste « À lire » vaut pour les livres papier comme pour les ebooks.
 - 2026-12-09 : **les livres payants entrent dans Media comme fiches sans ebook**, dans « À lire » (demande de Clément :
   sa liste de livres à lire repérés sur la Fnac). `source`, `source_id` et `fichier` deviennent facultatifs (table
   refaite au démarrage, `core/db.py`). La recherche de l'étape 2 ne les trouvera pas : elle ne couvre que les sources
