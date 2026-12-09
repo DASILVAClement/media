@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media — directions de charte</title>
+<meta name="claude:search" content="Planche de comparaison de trois directions graphiques pour une application de lecture d'ebooks sur iPhone. Chaque direction montre sa palette, ses polices, un logo et trois écrans maquettés : accueil de lecture, bibliothèque en grille de couvertures et liseuse. Sert à choisir une identité visuelle, comme une planche de tendances ou un moodboard d'app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Serif+Display&family=Instrument+Sans:wght@400..700&family=Literata:opsz,wght@7..72,400..600&family=Newsreader:opsz,wght@6..72,400..700&family=Public+Sans:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday : une planche de choix, calme, les trois mondes parlent d'eux-mêmes
+   IDEA un nuancier d'éditeur : chaque direction est une bande pleine dans ses propres couleurs
+   PICTURE trois iPhone par direction (Lire, Bibliothèque, Liseuse), avec de vraies couvertures dessinées
+   COLOUR chaque bande prend le fond de sa direction ; l'en-tête reste neutre
+   TYPE chaque direction porte ses polices ; l'en-tête en Instrument Sans
+   LAYOUT en-tête court, puis une bande par direction : fiche sur une ligne, téléphones en dessous (défilent sur mobile) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#f2f2f2);--mu:light-dark(#555,#aaa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.intro h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.intro p{max-width:68ch;margin:0 0 8px;color:var(--mu)}
+.intro nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.intro nav a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);color:var(--ink);text-decoration:none;font-weight:600}
+.intro nav a:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.intro nav svg{width:32px;height:32px;border-radius:8px}
+.dir{background:var(--g);color:var(--t)}
+.fiche{display:grid;grid-template-columns:auto minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.fiche .logo svg{width:96px;height:96px;border-radius:22px;display:block;box-shadow:0 0 0 1px color-mix(in srgb,var(--t) 14%,transparent)}
+.fiche h2{font:var(--hw) 44px/1.05 var(--fd);letter-spacing:-.02em;margin:0 0 8px}
+.fiche p{margin:0 0 6px;color:var(--m);max-width:52ch}
+.fiche h3{font-size:14px;font-weight:600;margin:0 0 8px;color:var(--m)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.sw div{font-size:13px;line-height:1.3}
+.sw i{display:block;height:40px;border-radius:10px;margin-bottom:4px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t) 16%,transparent)}
+.sw code{font-size:13px;color:var(--m)}
+.ty div{margin-bottom:8px}
+.ty b{display:block;font-weight:400;font-size:13px;color:var(--m)}
+.ty span{font-size:22px;line-height:1.15}
+.phones{display:flex;gap:28px;justify-content:center;margin-top:36px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.ph{margin:0;flex:none;scroll-snap-align:center;text-align:center}
+.ph figcaption{margin-top:12px;font-size:14px;color:var(--m)}
+.fr{width:290px;height:610px;border-radius:46px;padding:9px;background:#0b0b0b;box-shadow:0 1px 0 1px #333 inset}
+.sc{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:var(--g);color:var(--t);font-family:var(--fu);text-align:left;display:flex;flex-direction:column}
+.st{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 26px 0 30px;font:600 14px/1 -apple-system,system-ui,sans-serif}
+.st svg{height:11px}
+.isl{position:absolute;top:10px;left:50%;width:88px;height:26px;margin-left:-44px;border-radius:20px;background:#000}
+.tb{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 8px;border-bottom:1px solid var(--line)}
+.tb .br{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.tb .br svg{width:26px;height:26px;border-radius:7px}
+.tb>svg{width:19px;height:19px;color:var(--m)}
+.bd{flex:1;padding:14px 16px 0;overflow:hidden}
+.lb{font-size:12px;font-weight:600;color:var(--m);margin:16px 0 8px}
+.lb:first-child{margin-top:0}
+.hero{display:flex;gap:14px;align-items:flex-end}
+.hi{flex:1}
+.hi .mu{white-space:nowrap}
+.ht{font:var(--hw) 23px/1.05 var(--fd);letter-spacing:-.01em;margin:0 0 4px}
+.mu{color:var(--m);font-size:12px;margin:0}
+.bar{height:5px;border-radius:5px;background:var(--trk);margin:12px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--a);border-radius:5px}
+.btn{margin-top:10px;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:var(--r);background:var(--a);color:var(--on);font:600 13px/1 var(--fu);border:0}
+.rw{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rw>div{display:flex;gap:8px;align-items:center;font-size:12px;line-height:1.25}
+.rw small{display:block;color:var(--m);font-size:11px}
+.sh{display:flex;gap:9px}
+.h1{font:var(--hw) 28px/1.05 var(--fd);letter-spacing:-.02em;margin:2px 0 12px}
+.seg{display:flex;gap:4px;padding:3px;border-radius:var(--r);background:var(--trk);margin-bottom:14px}
+.seg span{flex:1;text-align:center;font-size:12px;font-weight:600;padding:6px 0;border-radius:calc(var(--r) - 2px);color:var(--m)}
+.seg span.on{background:var(--s);color:var(--t);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}
+.gr p{margin:5px 0 0;font-size:11px;line-height:1.2}
+.nv{flex:none;display:flex;border-top:1px solid var(--line);background:var(--nav);backdrop-filter:blur(14px);padding:0 4px 20px}
+.nv a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:52px;justify-content:center;font-size:10px;font-weight:500;color:var(--m)}
+.nv a span{display:flex;align-items:center;justify-content:center;width:44px;height:26px;border-radius:13px}
+.nv a svg{width:19px;height:19px}
+.nv a.on{color:var(--a);font-weight:700}
+.nv a.on span{background:var(--aw)}
+.nv a.off{opacity:.42}
+.rd{flex:1;display:flex;flex-direction:column;padding:10px 26px 26px;background:var(--rg);color:var(--rt)}
+.rd .ch{font-size:11px;color:var(--rm);text-align:center;margin:4px 0 22px;font-family:var(--fu)}
+.rd .tx{font:var(--rs)/1.62 var(--fr);hyphens:auto;text-align:justify;flex:1;overflow:hidden;margin:0}
+.rd .ft{display:flex;justify-content:space-between;font:11px/1 var(--fu);color:var(--rm);margin-top:14px}
+.rd .pl{height:2px;background:var(--trk);margin-top:8px}
+.rd .pl i{display:block;width:3%;height:100%;background:var(--a)}
+.cv{position:relative;flex:none;overflow:hidden;border-radius:var(--cr);box-shadow:0 1px 1px rgba(0,0,0,.25),0 4px 10px -4px rgba(0,0,0,.35)}
+.cv .t{position:absolute;line-height:1.02}
+.cv .a{position:absolute;line-height:1.1}
+footer.band{color:var(--mu);font-size:14px}
+@media(max-width:900px){.fiche{grid-template-columns:auto minmax(0,1fr)}.fiche .ty,.fiche .swb{grid-column:span 1}.phones{justify-content:flex-start}}
+@media(max-width:600px){.fiche{grid-template-columns:minmax(0,1fr)}.fiche .logo svg{width:72px;height:72px;border-radius:16px}.fiche h2{font-size:36px}}
+@media(prefers-reduced-motion:no-preference){.bar i,.rd .pl i{animation:g 1.2s ease-out both}@keyframes g{from{width:0}}}
+</style>
+</head>
+<body>
+<header class="band intro"><div class="wrap">
+  <h1>Media : trois directions pour la charte</h1>
+  <p>Chacune a ses couleurs, ses polices, son logo et trois écrans : Lire, Bibliothèque, Liseuse. Ce qui ne change pas : la connexion Pocket ID, la barre du bas translucide avec la pastille derrière l'onglet actif, et les fenêtres au centre.</p>
+  <p>Les titres sont des exemples, pris dans le domaine public.</p>
+  <nav id="nav"></nav>
+</div></header>
+<main id="dirs"></main>
+<footer class="band"><div class="wrap">Une fois la direction choisie : la charte s'écrit dans <code>docs/CHARTE.md</code>, puis on dessine le logo définitif et on l'applique à l'app.</div></footer>
+<script>
+{
+const LIVRES=[
+ {t:'Les Misérables',a:'Victor Hugo'},{t:'Madame Bovary',a:'Gustave Flaubert'},{t:'Germinal',a:'Émile Zola'},
+ {t:'Candide',a:'Voltaire'},{t:'Le Comte de Monte-Cristo',a:'Alexandre Dumas'},{t:'Bel-Ami',a:'Guy de Maupassant'},
+ {t:'Le Rouge et le Noir',a:'Stendhal'},{t:'Vingt mille lieues sous les mers',a:'Jules Verne'},{t:'Cyrano de Bergerac',a:'Edmond Rostand'},
+ {t:'Notre-Dame de Paris',a:'Victor Hugo'}
+];
+const TEXTE="En 1815, M. Charles-François-Bienvenu Myriel était évêque de Digne. C'était un vieillard d'environ soixante-quinze ans ; il occupait le siège de Digne depuis 1806. Quoique ce détail ne touche en aucune manière au fond même de ce que nous avons à raconter, il n'est peut-être pas inutile, ne fût-ce que pour être exact en tout, d'indiquer ici les bruits et les propos qui avaient couru sur son compte au moment où il était arrivé dans le diocèse. Vrai ou faux, ce qu'on dit des hommes tient souvent autant de place dans leur vie et surtout dans leur destinée que ce qu'ils font.";
+
+const I={
+ lire:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+ biblio:'<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
+ chercher:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+ films:'<rect x="3" y="9" width="18" height="12" rx="2"/><path d="m3.5 9 16-4.3-.8-3-16 4.3z"/>',
+ regl:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'
+};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+
+const DIRS=[
+{id:'velours',nom:'Velours',
+ desc:"La salle de cinéma et le livre relié : un fond lie-de-vin profond, du rose poudré, du blanc ivoire. Une app qu'on ouvre le soir, pensée sombre d'abord.",
+ plus:"Fait le lien avec les films à venir sans rien changer. Plus chargée en ambiance, moins neutre au soleil.",
+ v:{g:'#2a0c17',s:'#3a1322',t:'#fbeef1',m:'#d0a3b0',a:'#ff8fab',on:'#2a0c17',aw:'rgba(255,143,171,.16)',line:'rgba(251,238,241,.1)',trk:'rgba(251,238,241,.12)',nav:'rgba(42,12,23,.82)',rg:'#1e0910',rt:'#f3dde3',rm:'#b8899a',fd:'"DM Serif Display",Georgia,serif',fu:'"Instrument Sans",system-ui,sans-serif',fr:'Literata,Georgia,serif',hw:'400',r:'999px',cr:'3px',rs:'15px'},
+ sw:[['Lie-de-vin','#2a0c17'],['Velours','#3a1322'],['Rose','#ff8fab'],['Ivoire','#fbeef1'],['Fond clair','#fbeff2']],
+ ty:[['Titres','DM Serif Display','"DM Serif Display",serif'],['Interface','Instrument Sans','"Instrument Sans",sans-serif'],['Lecture','Literata','Literata,serif']],
+ pal:['#5c1a2e','#1f3a3d','#3b2350','#7a2e1f','#22314f','#4d3b16'],
+ logo:`<rect width="100" height="100" fill="#2a0c17"/><path d="M18 84V40c0-17 14-26 32-26s32 9 32 26v44" fill="none" stroke="#ff8fab" stroke-width="6"/><path d="M22 84c6-14 8-34 4-58M78 84c-6-14-8-34-4-58" fill="none" stroke="#ff8fab" stroke-width="3" opacity=".55"/><path d="M48 50c-6-3-12-4-17-3v24c5-1 11 0 17 3z" fill="#fbeef1"/><path d="M52 50c6-3 12-4 17-3v24c-5-1-11 0-17 3z" fill="#fbeef1"/>`},
+{id:'collection',nom:'Collection',
+ desc:"Une collection de poche moderne : blanc franc, noir, une orange vive et des couvertures en aplats géométriques. Titres larges et serrés, pensée claire d'abord.",
+ plus:"La plus éloignée de Daily et de Patrimoine, et très lisible en plein jour. Les couvertures dessinées remplacent celles des sources, souvent absentes ou laides.",
+ v:{g:'#ffffff',s:'#ffffff',t:'#111111',m:'#5c5c5c',a:'#ff4f12',on:'#ffffff',aw:'rgba(255,79,18,.12)',line:'#ececec',trk:'#f0f0f0',nav:'rgba(255,255,255,.85)',rg:'#ffffff',rt:'#161616',rm:'#777',fd:'Archivo,"Arial Narrow",sans-serif',fu:'Archivo,system-ui,sans-serif',fr:'"Source Serif 4",Georgia,serif',hw:'800',r:'8px',cr:'2px',rs:'15px'},
+ sw:[['Blanc','#ffffff'],['Encre','#111111'],['Orange','#ff4f12'],['Cobalt','#2347ff'],['Jaune','#ffd23f']],
+ ty:[['Titres','Archivo étroit 800','Archivo,sans-serif;font-stretch:75%;font-weight:800'],['Interface','Archivo','Archivo,sans-serif'],['Lecture','Source Serif 4','"Source Serif 4",serif']],
+ pal:['#ff4f12','#2347ff','#111111','#ffd23f','#ff9ec4','#0f9d8a'],
+ logo:`<rect width="100" height="100" fill="#ff4f12"/><rect x="24" y="30" width="13" height="46" fill="#111"/><rect x="41" y="22" width="13" height="54" fill="#111"/><rect x="58" y="34" width="13" height="42" fill="#fff" transform="rotate(-14 71 76)"/><rect x="18" y="76" width="64" height="5" fill="#111"/>`},
+{id:'encre',nom:'Encre',
+ desc:"Le bleu nuit d'une encre de stylo plume, un ciel pâle et le corail du marque-page : la suite du logo actuel, poussée jusqu'au bout. Calme, sombre d'abord.",
+ plus:"Garde le logo qui existe déjà, en le précisant. La plus reposante pour lire longtemps, la plus proche de l'esprit liseuse.",
+ v:{g:'#0f1a33',s:'#17264a',t:'#eef3ff',m:'#9fb0d4',a:'#ff6b5b',on:'#0f1a33',aw:'rgba(255,107,91,.16)',line:'rgba(238,243,255,.09)',trk:'rgba(238,243,255,.12)',nav:'rgba(15,26,51,.82)',rg:'#0c1529',rt:'#dfe7f7',rm:'#8796b8',fd:'Newsreader,Georgia,serif',fu:'"Public Sans",system-ui,sans-serif',fr:'Newsreader,Georgia,serif',hw:'500',r:'12px',cr:'4px',rs:'16px'},
+ sw:[['Encre','#0f1a33'],['Bleu','#17264a'],['Ciel','#9cc4ff'],['Corail','#ff6b5b'],['Fond clair','#ffffff']],
+ ty:[['Titres et lecture','Newsreader','Newsreader,serif'],['Interface','Public Sans','"Public Sans",sans-serif']],
+ pal:[['#2b5ea8','#16294d'],['#3d7a8c','#173a47'],['#5a4f9e','#231f4d'],['#9cc4ff','#3d6fb5'],['#1f3f7a','#0c1730'],['#7f93c4','#2f3f6b']],
+ logo:`<rect width="100" height="100" fill="#0f1a33"/><circle cx="50" cy="50" r="29" fill="none" stroke="#9cc4ff" stroke-opacity=".28" stroke-width="7"/><circle cx="50" cy="50" r="29" fill="none" stroke="#9cc4ff" stroke-width="7" stroke-linecap="round" stroke-dasharray="118 182.2" transform="rotate(-90 50 50)"/><path d="M48.6 39.6C43 36.4 37.4 35.8 32 37.1V61.6C37.4 60.5 43 61.1 48.6 63.9Z" fill="#fff"/><path d="M51.4 39.6C57 36.4 62.6 35.8 68 37.1V61.6C62.6 60.5 57 61.1 51.4 63.9Z" fill="#fff"/><path d="M60 36v15l3.5-3 3.5 3V35.6" fill="#ff6b5b"/>`}
+];
+
+const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
+
+function cover(d,i,w){
+ const b=LIVRES[i%LIVRES.length],h=Math.round(w*1.5),lw=Math.max(...b.t.split(/[ -]/).map(x=>x.length)),ts=Math.max(7,Math.round(Math.min(w*.15,w*.76/(lw*.56)))),petit=w<60;
+ let bg,deco='',tc,ac,tpos,apos;
+ if(d.id==='velours'){
+  bg=d.pal[i%d.pal.length];tc='#fbeef1';ac='#ff8fab';
+  deco=`<div style="position:absolute;inset:${Math.round(w*.06)}px;border:1px solid rgba(255,143,171,.55)"></div><div style="position:absolute;left:50%;top:${Math.round(h*.64)}px;width:${Math.round(w*.18)}px;height:1px;margin-left:-${Math.round(w*.09)}px;background:#ff8fab"></div>`;
+  tpos=`left:12%;right:12%;top:26%;text-align:center;font:400 ${ts}px/1.05 'DM Serif Display',serif`;
+  apos=`left:12%;right:12%;top:70%;text-align:center;font:500 ${Math.max(7,Math.round(w*.075))}px/1.1 'Instrument Sans',sans-serif`;
+ }else if(d.id==='collection'){
+  bg=d.pal[i%d.pal.length];const dark=lum(bg)<.5;tc=dark?'#fff':'#111';ac=tc;
+  const c2=d.pal[(i+2)%d.pal.length],r=Math.round(w*(.7+(i%3)*.15));
+  deco=i%2?`<div style="position:absolute;right:-${Math.round(r*.35)}px;top:-${Math.round(r*.3)}px;width:${r}px;height:${r}px;border-radius:50%;background:${c2}"></div>`
+          :`<div style="position:absolute;left:0;right:0;top:${Math.round(h*.18)}px;height:${Math.round(h*.3)}px;background:${c2};clip-path:polygon(0 0,100% 30%,100% 100%,0 70%)"></div>`;
+  tpos=`left:8%;right:8%;bottom:16%;font:800 ${Math.round(ts*1.15)}px/0.95 Archivo,sans-serif;font-stretch:75%;letter-spacing:-.01em`;
+  apos=`left:8%;right:8%;bottom:6%;font:500 ${Math.max(7,Math.round(w*.07))}px/1.1 Archivo,sans-serif`;
+ }else{
+  const p=d.pal[i%d.pal.length];bg=`linear-gradient(170deg,${p[0]},${p[1]})`;tc='#fff';ac='#c9d8f5';
+  deco=`<svg style="position:absolute;left:0;bottom:0;width:100%;height:45%" viewBox="0 0 100 50" preserveAspectRatio="none"><path d="M0 22C20 12 35 30 55 20S85 10 100 18V50H0z" fill="rgba(255,255,255,.08)"/><path d="M0 34C25 26 40 40 60 32S88 26 100 30V50H0z" fill="rgba(255,255,255,.08)"/></svg>${i===0?`<div style="position:absolute;right:12%;top:0;width:${Math.round(w*.09)}px;height:${Math.round(h*.16)}px;background:#ff6b5b;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)"></div>`:''}`;
+  tpos=`left:10%;right:10%;top:12%;font:500 ${ts}px/1.05 Newsreader,serif`;
+  apos=`left:10%;right:10%;top:${b.t.length>18?'50%':'38%'};font:italic 400 ${Math.max(7,Math.round(w*.08))}px/1.1 Newsreader,serif`;
+ }
+ return `<div class="cv" style="width:${w}px;height:${h}px;background:${bg}">${deco}<div class="t" style="${tpos};color:${tc}">${b.t}</div>${petit?'':`<div class="a" style="${apos};color:${ac}">${b.a}</div>`}</div>`;
+}
+
+const status=`<div class="st"><span>21:40</span><svg viewBox="0 0 60 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="8" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/><rect x="30" y=".5" width="24" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="32" y="2.5" width="15" height="6" rx="1.5"/><rect x="55.5" y="3.5" width="1.8" height="4" rx=".9" opacity=".45"/></svg></div><div class="isl"></div>`;
+const top=d=>`<div class="tb"><span class="br"><svg viewBox="0 0 100 100">${d.logo}</svg>Media</span>${ic('regl')}</div>`;
+const nav=on=>`<nav class="nv">${[['lire','Lire'],['biblio','Bibliothèque'],['chercher','Chercher'],['films','Films']].map(([k,l])=>`<a class="${k===on?'on':''}${k==='films'?' off':''}"><span>${ic(k)}</span>${l}</a>`).join('')}</nav>`;
+
+function ecranLire(d){
+ const autres=[[1,'41 %'],[6,'73 %']].map(([i,p])=>`<div>${cover(d,i,40)}<span>${LIVRES[i].t}<small>${p}</small></span></div>`).join('');
+ return `${status}${top(d)}<div class="bd">
+  <p class="lb">En cours</p>
+  <div class="hero">${cover(d,0,112)}<div class="hi"><h3 class="ht">Les Misérables</h3><p class="mu">Victor Hugo</p>
+   <div class="bar"><i style="width:18%"></i></div><p class="mu">Fantine II · 18 %</p><span class="btn">Reprendre</span></div></div>
+  <p class="lb">Aussi en cours</p><div class="rw">${autres}</div>
+  <p class="lb">Sélection Fnac</p><div class="sh">${[2,3,4,7].map(i=>cover(d,i,56)).join('')}</div>
+ </div>${nav('lire')}`;
+}
+function ecranBiblio(d){
+ return `${status}${top(d)}<div class="bd"><h2 class="h1">Bibliothèque</h2>
+  <div class="seg"><span>En cours 3</span><span class="on">À lire 8</span><span>Lus 5</span></div>
+  <div class="gr">${[2,3,4,7,8,9].map(i=>`<div>${cover(d,i,76)}<p>${LIVRES[i].t}</p></div>`).join('')}</div>
+ </div>${nav('biblio')}`;
+}
+function ecranLiseuse(d){
+ return `<div style="background:var(--rg);color:var(--rt)">${status}</div><div class="rd"><p class="ch">Livre premier · Un juste · I. Monsieur Myriel</p>
+  <p class="tx">${TEXTE}</p>
+  <div class="ft"><span>Page 12 sur 1 480</span><span>1 %</span></div><div class="pl"><i></i></div></div>`;
+}
+
+document.getElementById('nav').innerHTML=DIRS.map(d=>`<a href="#${d.id}"><svg viewBox="0 0 100 100">${d.logo}</svg>${d.nom}</a>`).join('');
+document.getElementById('dirs').innerHTML=DIRS.map(d=>{
+ const vars=Object.entries(d.v).map(([k,v])=>`--${k}:${v}`).join(';');
+ return `<section class="band dir" id="${d.id}" style='${vars}'><div class="wrap">
+  <div class="fiche">
+   <div class="logo"><svg viewBox="0 0 100 100">${d.logo}</svg></div>
+   <div><h2>${d.nom}</h2><p>${d.desc}</p><p>${d.plus}</p></div>
+   <div class="swb"><h3>Couleurs</h3><div class="sw">${d.sw.map(([n,c])=>`<div><i style="background:${c}"></i>${n}<br><code>${c}</code></div>`).join('')}</div></div>
+   <div class="ty"><h3>Polices</h3>${d.ty.map(([r,n,f])=>`<div><b>${r}</b><span style='font-family:${f}'>${n}</span></div>`).join('')}</div>
+  </div>
+  <div class="phones">
+   <figure class="ph"><div class="fr"><div class="sc">${ecranLire(d)}</div></div><figcaption>Lire</figcaption></figure>
+   <figure class="ph"><div class="fr"><div class="sc">${ecranBiblio(d)}</div></div><figcaption>Bibliothèque</figcaption></figure>
+   <figure class="ph"><div class="fr"><div class="sc">${ecranLiseuse(d)}</div></div><figcaption>Liseuse</figcaption></figure>
+  </div>
+ </div></section>`;
+}).join('');
+}
+</script>
+</body>
+</html>
