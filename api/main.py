@@ -5,7 +5,17 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 
-from core.db import connexion, ecrire_reglages, initialiser, lire_reglages
+from pydantic import BaseModel, Field
+
+from core.db import (
+    ajouter_fiche,
+    connexion,
+    ecrire_reglages,
+    initialiser,
+    lire_reglages,
+    lister_livres,
+    retirer_livre,
+)
 
 
 @asynccontextmanager
@@ -36,6 +46,41 @@ def modifier_reglages(valeurs: dict):
     with connexion() as conn:
         ecrire_reglages(conn, valeurs)
         return lire_reglages(conn)
+
+
+STATUTS = {"a_lire", "en_cours", "lu"}
+
+
+class NouvelleFiche(BaseModel):
+    titre: str = Field(min_length=1, max_length=300)
+    auteur: str = Field(default="", max_length=300)
+
+
+@app.get("/api/livres")
+def livres(statut: str | None = None):
+    if statut is not None and statut not in STATUTS:
+        raise HTTPException(422, "Statut inconnu")
+    with connexion() as conn:
+        return lister_livres(conn, statut)
+
+
+@app.post("/api/livres", status_code=201)
+def ajouter_livre(fiche: NouvelleFiche):
+    titre, auteur = fiche.titre.strip(), fiche.auteur.strip()
+    if not titre:
+        raise HTTPException(422, "Titre vide")
+    with connexion() as conn:
+        livre_id = ajouter_fiche(conn, titre, auteur)
+    if livre_id is None:
+        raise HTTPException(409, "Déjà dans la bibliothèque")
+    return {"id": livre_id}
+
+
+@app.delete("/api/livres/{livre_id}", status_code=204)
+def supprimer_livre(livre_id: int):
+    with connexion() as conn:
+        if not retirer_livre(conn, livre_id):
+            raise HTTPException(404, "Livre inconnu")
 
 
 # L'app compilée est servie par la même API : un seul service à déployer. Chaque écran a sa propre adresse

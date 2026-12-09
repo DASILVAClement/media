@@ -16,11 +16,20 @@ la source), puis peut-être des films. Sur le serveur, derrière la connexion Po
 - ✅ **Charte « Collection » le 2026-12-09** (`docs/CHARTE.md`) : blanc, noir, orange `#ff4f12`, Archivo (titres
   étroits 800), logo définitif (trois dos de livres sur une étagère), appliqués à l'app et en ligne. Icône de l'Accueil
   du QG rafraîchie.
+- ✅ **« À lire » sert de liste de livres à lire, le 2026-12-09** : un livre peut y être rangé sans ebook (payant,
+  pas encore trouvé). Routes `GET/POST /api/livres`, `DELETE /api/livres/{id}` ; la Bibliothèque affiche les
+  couvertures dessinées de la charte, un formulaire « Ajouter un titre à lire » et un mode « Modifier » pour retirer.
+  8 livres ajoutés pour Clément (Phil Knight, Rework, Lean Startup, De zéro à un, Cialdini, Le complexe de la pieuvre,
+  Hooked, Austin Kleon). Sauvegarde de la base d'avant la migration : `/tmp/media-avant-fiches.db`.
 - ⏭️ Prochaine étape : **étape 2 du plan** (`docs/PLANS/2026-11-26-v1-ebooks.md`) : chercher et ajouter un livre,
   avec les couvertures dessinées de la charte. À vérifier par Clément sur l'iPhone : la nouvelle icône (supprimer et
   rajouter l'app à l'écran d'accueil si iOS garde l'ancienne).
 
 ## Décisions récentes et pourquoi
+- 2026-12-09 : **les livres payants entrent dans Media comme fiches sans ebook**, dans « À lire » (demande de Clément :
+  sa liste de livres à lire repérés sur la Fnac). `source`, `source_id` et `fichier` deviennent facultatifs (table
+  refaite au démarrage, `core/db.py`). La recherche de l'étape 2 ne les trouvera pas : elle ne couvre que les sources
+  libres. Quand une source libre a le livre, la fiche pourra recevoir son ebook.
 - 2026-12-09 : **charte « Collection »** choisie par Clément parmi Velours (lie-de-vin, salle de cinéma), Collection
   et Encre (bleu nuit, suite du logo d'alors) : la plus éloignée de Daily et Patrimoine, lisible en plein jour, et ses
   couvertures dessinées remplacent celles des sources, souvent absentes. L'orange sert en aplat avec du texte noir ;

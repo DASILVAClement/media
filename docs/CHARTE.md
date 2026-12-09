@@ -52,8 +52,8 @@ Archivo vient de `@fontsource-variable/archivo/wdth.css`, qui porte les deux axe
 Les couvertures des sources libres sont souvent absentes ou laides : l'app dessine les siennes, dans la collection.
 Un fond d'une couleur de la palette, une forme géométrique (disque qui déborde, bande en biais) d'une autre couleur, le
 titre en Archivo étroit 800 en bas à gauche, l'auteur dessous. Couleur et forme sont tirées du livre (son identifiant),
-pour qu'un même livre garde toujours la même couverture. Modèle : la fonction `cover()` de `charte/directions.html`.
-À construire avec l'étape 2.
+pour qu'un même livre garde toujours la même couverture. Construit le 2026-12-09 : `app/src/Couverture.tsx`
+(tailles en `cqw`, pour suivre la largeur de la couverture). Le disque ne passe jamais sous le titre.
 
 ## Logo
 

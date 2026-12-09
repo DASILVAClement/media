@@ -14,9 +14,9 @@ CREATE TABLE IF NOT EXISTS livres (
     titre TEXT NOT NULL,
     auteur TEXT NOT NULL DEFAULT '',
     langue TEXT NOT NULL DEFAULT 'fr',
-    source TEXT NOT NULL,
-    source_id TEXT NOT NULL,
-    fichier TEXT NOT NULL,
+    source TEXT,
+    source_id TEXT,
+    fichier TEXT,
     couverture TEXT,
     taille INTEGER NOT NULL DEFAULT 0,
     statut TEXT NOT NULL DEFAULT 'a_lire' CHECK (statut IN ('a_lire', 'en_cours', 'lu')),
@@ -62,6 +62,44 @@ def connexion(chemin: Path | None = None):
 
 def initialiser(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA)
+    _ebook_facultatif(conn)
+
+
+def _ebook_facultatif(conn: sqlite3.Connection) -> None:
+    # Le 2026-12-09, « À lire » devient aussi la liste des livres qu'on n'a pas encore (payants, sans ebook) :
+    # source et fichier deviennent facultatifs. SQLite ne sait pas retirer un NOT NULL, d'où la table refaite.
+    colonnes = {c["name"]: c["notnull"] for c in conn.execute("PRAGMA table_info(livres)")}
+    if not colonnes.get("fichier"):
+        return
+    conn.executescript(
+        "ALTER TABLE livres RENAME TO livres_avant;"
+        + SCHEMA.split("CREATE TABLE IF NOT EXISTS reglages")[0]
+        + "INSERT INTO livres SELECT * FROM livres_avant; DROP TABLE livres_avant;"
+    )
+
+
+def lister_livres(conn: sqlite3.Connection, statut: str | None = None) -> list[dict]:
+    requete = "SELECT id, titre, auteur, statut, progression, fichier IS NOT NULL AS ebook, ajoute_le FROM livres"
+    args: tuple = ()
+    if statut:
+        requete += " WHERE statut = ?"
+        args = (statut,)
+    lignes = conn.execute(requete + " ORDER BY ajoute_le DESC, id DESC", args)
+    return [dict(l, ebook=bool(l["ebook"])) for l in lignes]
+
+
+def ajouter_fiche(conn: sqlite3.Connection, titre: str, auteur: str) -> int | None:
+    """Un livre sans ebook, rangé dans « À lire ». None s'il y est déjà (même titre et même auteur)."""
+    deja = conn.execute(
+        "SELECT 1 FROM livres WHERE lower(titre) = lower(?) AND lower(auteur) = lower(?)", (titre, auteur)
+    ).fetchone()
+    if deja:
+        return None
+    return conn.execute("INSERT INTO livres (titre, auteur) VALUES (?, ?)", (titre, auteur)).lastrowid
+
+
+def retirer_livre(conn: sqlite3.Connection, livre_id: int) -> bool:
+    return conn.execute("DELETE FROM livres WHERE id = ?", (livre_id,)).rowcount > 0
 
 
 def lire_reglages(conn: sqlite3.Connection) -> dict:
