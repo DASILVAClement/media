@@ -1,10 +1,10 @@
 # STATUS — media
 
-> Dernière mise à jour : 2026-11-26 · serveur
+> Dernière mise à jour : 2026-12-09 · serveur (depuis le PC boulot)
 
 ## Le projet en 2 phrases
 Une PWA pour lire sur l'iPhone des ebooks libres de droits (point de départ : la sélection gratuite de la Fnac, prise à
-la source), puis peut-être des films. Sur le serveur, derrière la connexion GitHub comme Daily ; en ligne depuis le 2026-11-26 (`media.clementdasilva.fr`).
+la source), puis peut-être des films. Sur le serveur, derrière la connexion Pocket ID comme Daily ; en ligne depuis le 2026-11-26 (`media.clementdasilva.fr`).
 
 ## État actuel
 - ✅ Fait : cadrage (`docs/CADRAGE.md`), logo provisoire (`docs/CHARTE.md`), plan de la v1
@@ -18,6 +18,7 @@ la source), puis peut-être des films. Sur le serveur, derrière la connexion Gi
   un livre). Aujourd'hui l'app reprend telles quelles les briques de Daily et Patrimoine.
 
 ## Décisions récentes et pourquoi
+- 2026-12-09 : **connexion par Pocket ID, plus par GitHub** (choix de Clément : un seul login pour toutes les apps et pour les proches). Client « Media » réservé au groupe `media`, créé par `qg/server/acces-public/pocket-id.sh` ; 90 jours de session. Les anciens fichiers sont en `/etc/oauth2-proxy/media.*.avant-pocket-id`.
 - 2026-11-26 : livres pris aux sources libres (Gutenberg, Wikisource…), la Fnac seulement comme vitrine — pas d'API ni
   d'accès sans compte chez eux. Détail dans `docs/CADRAGE.md`.
 - 2026-11-26 : construction hybride — ebooks faits maison, films plus tard par Jellyfin sur le Mac mini.
@@ -29,7 +30,7 @@ la source), puis peut-être des films. Sur le serveur, derrière la connexion Gi
 
 ## Accès & environnement
 - Dossier : `~/dev/perso/dasilvaclement/media` sur le serveur ; dépôt `DASILVAClement/media` (privé).
-- Secrets : `/etc/oauth2-proxy/media.env` (application OAuth GitHub), jamais dans le dépôt.
+- Secrets : `/etc/oauth2-proxy/media.env` (client Pocket ID), jamais dans le dépôt.
 - Données : `data/media.db` et `data/livres/`, sous `/home` donc dans la sauvegarde restic nocturne.
 
 ## Pièges connus

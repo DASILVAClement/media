@@ -16,7 +16,7 @@ propose environ 500 ebooks gratuits. Plus tard, peut-être des films, sans sourc
 | La Fnac | Sert de **vitrine** : sa liste de gratuits est lue une fois et chaque titre est cherché dans les sources libres. | Garder l'idée de départ (leur sélection) sans dépendre de leur compte. |
 | Plateforme | **PWA sur l'iPhone**, lecture dans l'app elle-même. Pas de liseuse (Kobo, Kindle) pour l'instant. | Dit par Clément. Une liseuse demanderait un flux OPDS ou un envoi vers l'appareil : à ajouter seulement si le besoin vient. |
 | Utilisateurs | **Clément seul** (DASILVAClement). Peut-être des proches plus tard. | Dit par Clément. |
-| Base commune | Comme Daily : connexion GitHub directe par sa propre instance d'oauth2-proxy, rien de visible sans connexion (sauf icônes, manifeste, `sw.js`), barre du bas de Patrimoine. | Règle commune des apps perso (2026-11-25). |
+| Base commune | Comme Daily : connexion Pocket ID directe par sa propre instance d'oauth2-proxy, rien de visible sans connexion (sauf icônes, manifeste, `sw.js`), barre du bas de Patrimoine. | Règle commune des apps perso (2026-11-25). |
 | Construction | **Hybride** : la liseuse et le catalogue sont faits maison ; pour les films, un moteur existant (Jellyfin) piloté par son API, invisible derrière l'app. | Les ebooks sont simples (des fichiers EPUB, une base, une position de lecture). La vidéo (transcodage, sous-titres, formats) ne se refait pas. Les outils tout faits (Kavita, Booklore, Calibre-Web) imposent leur interface et leur connexion. |
 | Hébergement | Le serveur pour l'app et les EPUB. Les films, s'ils viennent, sur le Mac mini avec Jellyfin. | 500 EPUB pèsent quelques centaines de Mo ; le serveur n'a que 48 Go de disque (18 libres le 2026-11-26), trop peu pour des films. |
 

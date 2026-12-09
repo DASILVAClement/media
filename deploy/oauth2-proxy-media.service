@@ -1,6 +1,6 @@
 # Copié en /etc/systemd/system/oauth2-proxy-media.service par deploy/installer.sh.
 [Unit]
-Description=oauth2-proxy : connexion GitHub devant Media (media.clementdasilva.fr)
+Description=oauth2-proxy : connexion Pocket ID devant Media (media.clementdasilva.fr)
 After=network-online.target
 Wants=network-online.target
 

@@ -30,7 +30,7 @@ server {
     }
 
     # Sans connexion, comme suivi et daily : iOS télécharge l'icône et le manifeste sans la session du navigateur, et
-    # le service worker (sans cache) doit pouvoir se mettre à jour. Tout le reste est derrière la connexion GitHub.
+    # le service worker (sans cache) doit pouvoir se mettre à jour. Tout le reste est derrière la connexion Pocket ID.
     location ~ ^/(apple-touch-icon\.png|icon-(192|512)\.png|favicon\.svg|manifest\.webmanifest|sw\.js)$ {
         proxy_pass http://127.0.0.1:8030;
         add_header Cache-Control "no-cache" always;
@@ -54,7 +54,7 @@ server {
         proxy_pass_request_body off;
     }
 
-    # Sans session, l'API répond 401 (un fetch ne suit pas la page de GitHub) : l'app part sur la page de connexion.
+    # Sans session, l'API répond 401 (un fetch ne suit pas la page de Pocket ID) : l'app part sur la page de connexion.
     location /api/ {
         auth_request /oauth2/auth;
         proxy_pass http://127.0.0.1:8030;

@@ -27,12 +27,12 @@ Tests : `venv/bin/python -m pytest -q`. Build de l'app : `cd app && npm run buil
 - `docs/` : `CADRAGE.md` (le pourquoi), `PLANS/` (le comment), `CHARTE.md` (logo, couleurs ; essais dans `charte/`).
 
 ## Déploiement
-Sur le serveur, comme Daily : `media.clementdasilva.fr` → nginx → oauth2-proxy (connexion GitHub, DASILVAClement seul,
+Sur le serveur, comme Daily : `media.clementdasilva.fr` → nginx → oauth2-proxy (connexion Pocket ID, groupe media,
 `127.0.0.1:4183`) → API sur `127.0.0.1:8030`. Tout exige la connexion, sauf les icônes, le manifeste et le service
 worker (voir `deploy/media.nginx`).
 
 ```bash
-# Première fois : prérequis en tête de deploy/installer.sh (DNS et application OAuth GitHub)
+# Première fois : prérequis en tête de deploy/installer.sh (DNS et client Pocket ID)
 cd app && npm ci && npm run build && cd ..
 sudo bash deploy/installer.sh
 
